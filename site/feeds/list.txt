@@ -1,0 +1,5 @@
+# written by tools/list_feeds.js; read by tools/fetch_feeds.py
+/feeds/gnews?q=%22Irish%20Aid%22&hl=en-IE&gl=IE&ceid=IE:en
+/feeds/gnews?q=Ireland%20(%22overseas%20aid%22%20OR%20%22development%20aid%22%20OR%20%22humanitarian%20aid%22%20OR%20%22humanitarian%20funding%22%20OR%20%22official%20development%20assistance%22%20OR%20%22Minister%20of%20State%20for%20International%20Development%22)&hl=en-IE&gl=IE&ceid=IE:en
+/feeds/gnews?q=site%3Agov.ie%20(%22Irish%20Aid%22%20OR%20humanitarian%20OR%20%22international%20development%22%20OR%20%22development%20cooperation%22)&hl=en-IE&gl=IE&ceid=IE:en
+/feeds/reliefweb/updates/rss.xml?search=%22Irish%20Aid%22

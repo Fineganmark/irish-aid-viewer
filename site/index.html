@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Irish Development Assistance viewer</title>
+<meta name="description" content="Unofficial viewer of Ireland's official development assistance as published to IATI.">
+<meta name="theme-color" content="#0b5d43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg?v=23" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Irish Aid data">
+<link rel="stylesheet" href="app.css?v=b18f8ea3">
+<link rel="stylesheet" href="gate.css?v=60f731dc">
+<script>document.documentElement.classList.add('ia-guest');
+window.IA_ASSET = (function (v) { return function (p) { return v[p] ? p + '?v=' + v[p] : p; }; })({"data/data-grants.js": "6f4dbe55", "data/grant_text_full.json": "b4ab2141", "vendor/jspdf.umd.min.js": "5224faf1", "vendor/jspdf.plugin.autotable.min.js": "c4f75b17"});
+window.IA_GRANTS_SRC = IA_ASSET('data/data-grants.js');</script>
+</head>
+<body>
+<div id="dash-root">
+<div class="ia">
+  <header class="ia-mast" id="top">
+    <span class="ia-ver" title="Viewer version">v35</span>
+    <div class="ia-mast-row">
+    <svg class="ia-harp" viewBox="0 0 79 103" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="40" y="0" width="7" height="7" rx="1"/><rect x="48" y="0" width="7" height="7" rx="1"/><rect x="56" y="0" width="7" height="7" rx="1"/><rect x="32" y="8" width="7" height="7" rx="1"/><rect x="40" y="8" width="7" height="7" rx="1"/><rect x="48" y="8" width="7" height="7" rx="1"/><rect x="56" y="8" width="7" height="7" rx="1"/><rect x="64" y="8" width="7" height="7" rx="1"/><rect x="32" y="16" width="7" height="7" rx="1"/><rect x="40" y="16" width="7" height="7" rx="1"/><rect x="48" y="16" width="7" height="7" rx="1"/><rect x="56" y="16" width="7" height="7" rx="1"/><rect x="64" y="16" width="7" height="7" rx="1"/><rect x="24" y="24" width="7" height="7" rx="1"/><rect x="32" y="24" width="7" height="7" rx="1"/><rect x="40" y="24" width="7" height="7" rx="1"/><rect x="48" y="24" width="7" height="7" rx="1"/><rect x="56" y="24" width="7" height="7" rx="1"/><rect x="64" y="24" width="7" height="7" rx="1"/><rect x="8" y="32" width="7" height="7" rx="1"/><rect x="16" y="32" width="7" height="7" rx="1"/><rect x="24" y="32" width="7" height="7" rx="1"/><rect x="32" y="32" width="7" height="7" rx="1"/><rect x="40" y="32" width="7" height="7" rx="1"/><rect x="48" y="32" width="7" height="7" rx="1"/><rect x="56" y="32" width="7" height="7" rx="1"/><rect x="64" y="32" width="7" height="7" rx="1"/><rect x="8" y="40" width="7" height="7" rx="1"/><rect x="16" y="40" width="7" height="7" rx="1"/><rect x="24" y="40" width="7" height="7" rx="1"/><rect x="32" y="40" width="7" height="7" rx="1"/><rect x="40" y="40" width="7" height="7" rx="1"/><rect x="48" y="40" width="7" height="7" rx="1"/><rect x="56" y="40" width="7" height="7" rx="1"/><rect x="8" y="48" width="7" height="7" rx="1"/><rect x="16" y="48" width="7" height="7" rx="1"/><rect x="24" y="48" width="7" height="7" rx="1"/><rect x="32" y="48" width="7" height="7" rx="1"/><rect x="40" y="48" width="7" height="7" rx="1"/><rect x="48" y="48" width="7" height="7" rx="1"/><rect x="56" y="48" width="7" height="7" rx="1"/><rect x="64" y="48" width="7" height="7" rx="1"/><rect x="16" y="56" width="7" height="7" rx="1"/><rect x="24" y="56" width="7" height="7" rx="1"/><rect x="32" y="56" width="7" height="7" rx="1"/><rect x="40" y="56" width="7" height="7" rx="1"/><rect x="48" y="56" width="7" height="7" rx="1"/><rect x="56" y="56" width="7" height="7" rx="1"/><rect x="64" y="56" width="7" height="7" rx="1"/><rect x="16" y="64" width="7" height="7" rx="1"/><rect x="24" y="64" width="7" height="7" rx="1"/><rect x="32" y="64" width="7" height="7" rx="1"/><rect x="40" y="64" width="7" height="7" rx="1"/><rect x="48" y="64" width="7" height="7" rx="1"/><rect x="56" y="64" width="7" height="7" rx="1"/><rect x="64" y="64" width="7" height="7" rx="1"/><rect x="16" y="72" width="7" height="7" rx="1"/><rect x="24" y="72" width="7" height="7" rx="1"/><rect x="32" y="72" width="7" height="7" rx="1"/><rect x="40" y="72" width="7" height="7" rx="1"/><rect x="48" y="72" width="7" height="7" rx="1"/><rect x="56" y="72" width="7" height="7" rx="1"/><rect x="8" y="80" width="7" height="7" rx="1"/><rect x="16" y="80" width="7" height="7" rx="1"/><rect x="24" y="80" width="7" height="7" rx="1"/><rect x="32" y="80" width="7" height="7" rx="1"/><rect x="40" y="80" width="7" height="7" rx="1"/><rect x="48" y="80" width="7" height="7" rx="1"/><rect x="56" y="80" width="7" height="7" rx="1"/><rect x="0" y="88" width="7" height="7" rx="1"/><rect x="8" y="88" width="7" height="7" rx="1"/><rect x="16" y="88" width="7" height="7" rx="1"/><rect x="24" y="88" width="7" height="7" rx="1"/><rect x="32" y="88" width="7" height="7" rx="1"/><rect x="40" y="88" width="7" height="7" rx="1"/><rect x="8" y="96" width="7" height="7" rx="1"/><rect x="16" y="96" width="7" height="7" rx="1"/><rect x="24" y="96" width="7" height="7" rx="1"/></g></svg>
+    <div>
+    <h1>Irish Development Assistance viewer</h1>
+    <p class="ia-take" id="takeaway"><span id="tk-pre">Ireland reported</span> <b data-source="totals" data-field="eur" data-where="year=2025&amp;funding=all" class="dash-skeleton" id="tk-total">—</b> <span id="tk-post">in ODA for</span> <span class="gy">—</span>.</p>
+    <p class="ia-updated" id="updated">Last updated on <span id="upd-date" data-source="data_info" data-field="date" data-where="item=iati" class="dash-skeleton">—</span></p>
+    <p class="ia-basis">Analysis based on IATI, OECD and Irish Aid data, subject to verification</p>
+    <a href="#grantsearch" class="ia-mast-link gs-open">Search grants</a><a href="#caveats" class="ia-mast-link cv-open">Data caveats</a><a href="#news" class="ia-mast-link nw-open">News</a><a href="#contact" class="ia-mast-link ct-open">Contact</a>
+    </div>
+    </div>
+  </header>
+
+  <nav class="ia-bar" id="controls" aria-label="Dashboard controls">
+    <div class="grp"><label class="ia-ctl-lab" for="yfrom">Years</label><select class="yr" id="yfrom" aria-label="First year"></select><span class="to">to</span><select class="yr" id="yto" aria-label="Last year"></select></div>
+    <div class="grp"><span class="ia-seg" id="ypreset" role="group" aria-label="Quick year ranges"><button type="button" data-n="5">5 yrs</button><button type="button" data-n="10">10 yrs</button><button type="button" data-n="0">All</button></span></div>
+    <div class="grp"><span class="ia-ctl-lab">Funding</span><span class="ia-seg" id="fundseg" role="group" aria-label="Which ODA to show"></span></div>
+    <div class="grp"><span class="ia-ctl-lab">Source</span><span class="ia-seg" id="srcseg" role="group" aria-label="Which data to show"><button type="button" data-s="iati" title="Ireland's IATI data, published quarterly">IATI</button><button type="button" data-s="crs" title="OECD Creditor Reporting System: Ireland's official annual statistics, about a year behind">OECD CRS</button></span></div>
+    <div class="grp"><span class="ia-ctl-lab">Imputed</span><span class="ia-seg" id="impall" role="group" aria-label="Imputed multilateral figures, everywhere on the page"><button type="button" data-i="off">Off</button><button type="button" data-i="oecd">OECD</button><button type="button" data-i="agency">Agency</button></span><a href="#imputed" class="ia-impq im-open" title="How imputed figures are worked out, step by step">How?</a></div>
+    <div class="grp"><label class="ia-ctl-lab" for="csel">Country</label><select id="csel" data-source="country_years" aria-label="Choose a country"></select></div>
+    <div class="jump"><a href="#global" id="j-global">Global</a><a href="#country" id="j-country">Country</a><a href="#themes" id="j-themes">Themes</a><a href="#grantsearch" id="j-grants" class="gs-open">Grants</a><a href="#caveats" id="j-caveats" class="cv-open">Caveats</a><a href="#news" id="j-news" class="nw-open">News</a><a href="#contact" id="j-contact" class="ct-open">Contact</a></div>
+  </nav>
+  <p class="ia-srcnote" id="srcnote" hidden><b>Showing OECD CRS data</b> <span id="srcnote-t">—</span> <button type="button" id="srcnote-back">Back to IATI</button></p>
+
+  <div id="pg-main">
+  <details class="ia-sec" id="global" open>
+    <summary><span class="st">Global overview</span><span class="sd">Totals, trends, sectors and recipient rankings</span></summary>
+    <div class="ia-secbody">
+  <div class="ia-card" id="five" style="margin-bottom: var(--cds-gap-md)">
+    <h2><span id="five-h">Total ODA</span> · <span class="grange">—</span></h2>
+    <p class="note" id="five-note">Disbursements plus expenditure by year. Use Years in the bar above to change the range; charts below compare the first and last year of it. <span class="pnote"></span></p>
+    <div class="ia-keys" id="five-keys" data-source="totals"></div>
+    <div class="ia-chart" id="c-five" data-source="totals" style="min-height: 240px"></div>
+    <p class="ia-gaps" id="gap-note" hidden></p>
+  </div>
+
+  <div class="ia-controls" id="gyear-ctl" style="margin-bottom: var(--cds-gap-md)">
+    <span class="ia-ctl-lab" id="g-partial"></span>
+  </div>
+
+  <section class="ia-tiles" id="headline">
+    <div class="ia-card ia-tile">
+      <div class="lab"><span id="k-total-lab">Total ODA reported</span> · <span class="gy">—</span></div>
+      <div class="big dash-skeleton" data-source="totals" data-field="eur" data-where="year=2025&amp;funding=all" id="k-total">—</div>
+      <div class="sub more" id="k-total-more" hidden></div>
+      <div class="sub"><span data-source="total_change" data-field="change" data-where="year=2025&amp;funding=all" class="dash-skeleton" id="k-change">—</span></div>
+    </div>
+    <div class="ia-card ia-tile">
+      <div class="lab">Countries receiving funds · <span class="gy">—</span></div>
+      <div class="big dash-skeleton" data-source="country_count" data-field="count" data-where="year=2025&amp;funding=all" id="k-count">—</div>
+      <div class="sub more" id="k-count-more" hidden></div>
+      <div class="sub">with country-allocated spending</div>
+    </div>
+    <div class="ia-card ia-tile">
+      <div class="lab">Largest country recipient · <span class="gy">—</span></div>
+      <div class="big dash-skeleton" data-source="countries" data-field="country" data-where="code=UA&amp;funding=all" id="k-top">—</div>
+      <div class="sub"><span data-source="countries" data-field="eur_2024" data-where="code=UA&amp;funding=all" class="dash-skeleton" id="k-topv">—</span></div>
+      <div class="sub more" id="k-top-more" hidden></div>
+    </div>
+    <div class="ia-card ia-tile">
+      <div class="lab">Humanitarian share · <span class="gy">—</span></div>
+      <div class="big dash-skeleton" data-source="humanitarian_share" data-field="share" data-where="year=2025&amp;funding=all" id="k-hum">—</div>
+      <div class="sub more" id="k-hum-more" hidden></div>
+      <div class="sub" id="k-hum-sub">of all ODA that year, incl. food aid</div>
+    </div>
+  </section>
+
+  <div class="ia-card" id="channels" style="margin-bottom: var(--cds-gap-md)">
+    <h2>Who spent it · <span class="gspan">—</span></h2>
+    <p class="note">Irish Aid's own budget (Vote 27) against ODA reported by other departments and Ireland's attributed share of the EU budget. Split using the budget code in each IATI activity identifier.</p>
+    <div class="ia-legend" id="g-legend-ch"></div>
+    <div class="ia-chart" id="c-ch" data-source="channels"></div>
+  </div>
+
+  <div class="ia-grid">
+    <div class="ia-card" id="sectors">
+      <h2>What the money was spent on · <span class="gspan">—</span></h2>
+      <p class="note" id="sec-note">Grouped from OECD DAC sector codes. "Unallocated" is mainly Ireland's share of the EU budget and core contributions to multilaterals.</p>
+      <div class="ia-legend" id="g-legend-sec"></div>
+      <div class="ia-chart tall" id="c-sec" data-source="sectors"></div>
+    </div>
+    <div class="ia-card" id="recipients">
+      <h2>Top 15 country recipients · <span class="gspan">—</span></h2>
+      <p class="note">Ranked by the last year of the range, with the first year alongside. Click a bar to see that country on the map.</p>
+      <div class="ia-legend" id="g-legend-top"></div>
+      <div class="ia-chart tall" id="c-top" data-source="countries"></div>
+    </div>
+  </div>
+
+  <div class="ia-card" id="all-countries" style="margin-bottom: var(--cds-gap-md)">
+    <h2>All recipient countries · <span class="grange">—</span></h2>
+    <p class="note">The last and first year of the range, the change between them and the total over the range. Search, sort by a heading, or click a row to see it on the map.</p>
+    <input type="search" id="q" placeholder="Search countries" aria-label="Search countries">
+    <div class="ia-tablewrap">
+      <table id="t-countries" data-source="countries" data-row-key="code,funding">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+    </div>
+  </details>
+
+  <details class="ia-sec" id="country" open>
+    <summary><span class="st">Country view</span><span class="sd" id="sec-country-sd">Map, country breakdown and grants</span></summary>
+    <div class="ia-secbody">
+  <section class="ia-card" id="map" style="margin-bottom: var(--cds-gap-md)">
+    <h2>Where the money goes</h2>
+    <p class="note" id="map-note">Country-allocated spending. Click a country for its breakdown; small island states are in the table below.</p>
+    <div class="ia-mapwrap">
+      <div>
+        <div class="ia-controls">
+          <div><span class="ia-ctl-lab">Year</span><span class="ia-yslide"><button type="button" id="yprev" aria-label="Previous year">‹</button><span class="ia-ystrip" id="ystrip" role="radiogroup" aria-label="Map year"></span><button type="button" id="ynext" aria-label="Next year">›</button></span></div>
+          <div><span class="ia-ctl-lab">View</span><span class="ia-seg" id="viewseg" role="group" aria-label="Map view"></span></div>
+          <div class="ia-impctl"><span class="ia-ctl-lab">Imputed by</span><span class="ia-seg ia-methseg" role="group" aria-label="How imputed figures are worked out"><button type="button" data-m="oecd">OECD figures</button><button type="button" data-m="agency">Agency spending</button></span></div>
+        </div>
+        <div class="ia-map" id="c-map" data-source="outlines country_years imputed imputed_agency"></div>
+        <div class="ia-legend-map" id="maplegend" data-source="country_years">
+          <span id="lg-min">—</span><span class="ia-ramp" id="lg-ramp"></span><span id="lg-max">—</span>
+          <span><span class="ia-nodata"></span>No spending recorded</span>
+          <span id="lg-ie" hidden><span class="ia-nodata" style="background:#c99a2e"></span>Ireland: refugees hosted (not on the scale)</span>
+        </div>
+      </div>
+      <div class="ia-panel" id="panel">
+        <p class="pname" id="p-name">—</p>
+        <div class="pfig three">
+          <div><span id="p-ylab">—</span><b id="p-yval" data-source="country_years" data-field="eur" data-where="code=ET&amp;year=2024&amp;funding=all">—</b></div>
+          <div class="imp"><span id="p-ilab">Imputed via multilaterals</span><b id="p-ival" data-source="imputed imputed_agency" data-field="eur" data-where="code=ET&amp;year=2024">—</b></div>
+          <div><span id="p-clab">Change on previous year</span><b id="p-chg" data-source="country_change" data-field="change" data-where="code=ET&amp;year=2024&amp;funding=all">—</b></div>
+        </div>
+        <p class="p-imnote" id="p-note" hidden></p>
+        <h3 id="p-trend-h">By year · <span class="grange">—</span></h3>
+        <div class="ia-implegend" id="p-leg"><span style="--sw:#169b62">Direct spend (in Ireland's data)</span><span class="hatch">Imputed: Ireland's share of multilateral spending</span><a href="#imputed" class="im-open ia-impwhy">How is it worked out?</a></div>
+        <div class="ia-chart short" id="c-ptrend" data-source="country_years imputed"></div>
+        <h3 id="p-sec-h">By sector · —</h3>
+        <div class="ia-chart auto" id="c-psec" data-source="country_sectors"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ia-card" id="grants" style="margin-bottom: var(--cds-gap-md)">
+    <h2 id="g-title">Grants</h2>
+    <p class="note" id="g-sub">Individual grants and who received them, for the country and year selected on the map. Tap a grant to read its description.</p>
+    <div class="ia-gtools">
+      <input type="search" id="gq" placeholder="Search grants" aria-label="Search grants">
+      <span class="ia-seg" role="group" aria-label="Group grants by"><button type="button" id="g-by-cat" aria-pressed="true">By sector</button><button type="button" id="g-by-rec" aria-pressed="false">By recipient</button></span>
+      <button id="g-open" type="button">Expand all</button>
+      <button id="g-close" type="button">Collapse all</button>
+    </div>
+    <div id="g-body" data-source="grants grant_text" class="dash-skeleton" style="min-height: 120px"></div>
+  </section>
+
+  <section class="ia-card ia-collapse-card" id="impbuild" style="margin-bottom: var(--cds-gap-md)">
+   <details class="ia-collapse" id="ib-det">
+    <summary><h2>How the imputed figure is built · <span id="ib-name">—</span></h2><span class="ia-collapse-hint">Show table</span></summary>
+    <p class="note" id="ib-sub">Year by year: Ireland's direct spending in the country, plus its imputed share of multilateral spending there, and how that share was worked out. Tap a year to see every agency, payment and share behind it, or open <a href="#imputed" class="im-open">the step-by-step page</a>.</p>
+    <div class="ia-ibmeth"><span class="ia-ctl-lab">Imputed by</span><span class="ia-seg ia-methseg" role="group" aria-label="How imputed figures are worked out"><button type="button" data-m="oecd">OECD figures</button><button type="button" data-m="agency">Agency spending</button></span></div>
+    <div class="ia-tablewrap" style="max-height: none">
+      <table id="t-impbuild" data-source="imputed imputed_agency country_years" data-row-key="year">
+        <thead><tr>
+          <th data-field="year">Year</th>
+          <th class="n" data-field="eur">Direct spend</th>
+          <th class="n opt" id="ib-h3">OECD figure</th>
+          <th class="n opt c-rate">US$ per €</th>
+          <th class="n" data-field="eur">Imputed</th>
+          <th class="n">Total</th>
+          <th class="n opt2">Imputed share</th>
+        </tr></thead>
+        <tbody class="dash-skeleton"></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <p class="ia-ibnote" id="ib-empty" hidden></p>
+    <ul class="ia-ibnote" id="ib-notes">
+      <li><b>Direct spend</b> is money Ireland's own data links to this country (all funding).</li>
+      <li id="ib-what"><b>Imputed</b> is Ireland's share of what the EU, the World Bank and other development banks, UN agencies and global funds spent in this country. The OECD publishes it in US dollars; we convert it to euro at that year's average ECB exchange rate.</li>
+      <li id="ib-est"></li>
+    </ul>
+   </details>
+  </section>
+    </div>
+  </details>
+
+  <details class="ia-sec" id="themes" open>
+    <summary><span class="st">Thematic and regional overview</span><span class="sd">Regions, fragile contexts and priority themes</span></summary>
+    <div class="ia-secbody">
+  <div class="ia-card ia-thpick" id="th-pick" style="margin-bottom: var(--cds-gap-md)">
+    <div class="row"><span class="ia-ctl-lab">Regions and groups</span><span class="ia-chips" role="group" aria-label="Regions and groups">
+      <button type="button" data-t="SSA">Sub-Saharan Africa</button><button type="button" data-t="LDC">Least developed countries</button><button type="button" data-t="FRAGILE">Fragile contexts</button><button type="button" data-t="EXTREME">Extremely fragile</button></span></div>
+    <div class="row"><span class="ia-ctl-lab">Themes</span><span class="ia-chips" role="group" aria-label="Themes">
+      <button type="button" data-t="EDU">Education</button><button type="button" data-t="HEA">Health</button><button type="button" data-t="HUM">Humanitarian</button><button type="button" data-t="GEN">Gender equality</button></span></div>
+  </div>
+
+  <section class="ia-card" id="th-main" style="margin-bottom: var(--cds-gap-md)">
+    <p class="ia-kick" id="th-kind">—</p>
+    <h2 class="ia-thh" id="th-title">—</h2>
+    <p class="note" id="th-desc">—</p>
+    <section class="ia-tiles" id="th-tiles">
+      <div class="ia-card ia-tile"><div class="lab" id="th-k1l">—</div><div class="big dash-skeleton" id="th-k1">—</div><div class="sub" id="th-k1s">—</div></div>
+      <div class="ia-card ia-tile"><div class="lab" id="th-k2l">—</div><div class="big dash-skeleton" id="th-k2">—</div><div class="sub" id="th-k2s">—</div></div>
+      <div class="ia-card ia-tile"><div class="lab" id="th-k3l">—</div><div class="big dash-skeleton" id="th-k3">—</div><div class="sub" id="th-k3s">—</div></div>
+      <div class="ia-card ia-tile"><div class="lab" id="th-k4l">—</div><div class="big dash-skeleton" id="th-k4">—</div><div class="sub" id="th-k4s">—</div></div>
+    </section>
+    <div class="ia-grid" style="margin-bottom: 0">
+      <div>
+        <h3 id="th-trend-h">By year</h3>
+        <div class="ia-implegend" id="th-leg"></div>
+        <div class="ia-chart" id="c-th-trend" data-source="th_years" style="min-height: 220px"></div>
+      </div>
+      <div>
+        <h3 id="th-top-h">Largest countries</h3>
+        <p class="note" id="th-top-n">Click a bar to open that country.</p>
+        <div class="ia-chart auto" id="c-th-top" data-source="country_years"></div>
+      </div>
+    </div>
+    <p class="ia-thnote" id="th-note" hidden></p>
+  </section>
+
+  <section class="ia-card" id="th-all" style="margin-bottom: var(--cds-gap-md)">
+    <h2>All groups and themes at a glance · <span id="th-all-y">—</span></h2>
+    <p class="note" id="th-all-n">Spending in the last year of the range, the change since the first year, and the share of the total it is measured against. Click a row to open it above.</p>
+    <div class="ia-tablewrap" style="max-height: none" data-source="th_years">
+      <table id="t-th-all">
+        <thead><tr><th>Group or theme</th><th class="n">Last year</th><th class="n opt">First year</th><th class="n">Change</th><th class="n">Share</th></tr></thead>
+        <tbody class="dash-skeleton"></tbody>
+      </table>
+    </div>
+  </section>
+    </div>
+  </details>
+
+
+  </div>
+
+  <section id="caveats" class="ia-cv" hidden>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+    <h2 class="ia-cv-title">What to bear in mind when using these figures</h2>
+    <p class="ia-cv-lead">This viewer is a quick way to explore Ireland's aid data. It is useful for spotting patterns and asking questions. It is not the official record. Its totals are within about €1 million of the Irish Aid Annual Report in every year, but for 2021 and 2022 that is only because we have filled gaps in the published data. If a number matters, for a speech, a briefing or a reply to a question, use the annual report figure.</p>
+
+    <nav class="ia-cv-toc" aria-label="On this page">
+      <a href="#cv-compare">Check against the annual report</a>
+      <a href="#cv-imputed">Imputed country figures</a>
+      <a href="#cv-agency">Agency spending method</a>
+      <a href="#cv-agency-method">Agency method in detail</a>
+      <a href="#cv-crs">OECD CRS data</a>
+      <a href="#cv-themes">Regions and themes</a>
+      <a href="#cv-gaps">Years with gaps</a>
+      <a href="#cv-source">Where the data comes from</a>
+      <a href="#cv-official">How the totals are counted</a>
+      <a href="#cv-years">Years and dates</a>
+      <a href="#cv-vote">Irish Aid (Vote 27) and other ODA</a>
+      <a href="#cv-countries">Countries and the map</a>
+      <a href="#cv-sectors">Sectors</a>
+      <a href="#cv-grants">The grants list</a>
+      <a href="#cv-money">Money and rounding</a>
+      <a href="#cv-check">Checking a figure</a>
+      <a href="#method">Technical notes</a>
+    </nav>
+
+    <article class="ia-card ia-cv-card" id="cv-compare" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>Check against the annual report</h3>
+      <p class="ia-cv-p">The Irish Aid Annual Report 2025 (Annex 3) gives Ireland's total ODA and the Irish Aid programme (Vote 27) for every year. The table puts those beside the figures in this viewer. Differences under €2 million are shown as a match.</p>
+      <div class="ia-tablewrap">
+        <table id="t-compare" class="ia-cv-table" data-source="official totals gap_fills" data-row-key="year">
+          <thead><tr>
+            <th data-field="year">Year</th>
+            <th class="n" data-field="oda_eur">Total ODA: report</th>
+            <th class="n">Total ODA: here</th>
+            <th class="n">Difference</th>
+            <th class="n" data-field="irish_aid_eur">Irish Aid: report</th>
+            <th class="n">Irish Aid: here</th>
+            <th class="n">Difference</th>
+          </tr></thead>
+          <tbody class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <p class="ia-cv-p ia-cv-small">"Added" under a figure is money missing from the published data that we have filled in to match the report (see "Years with gaps"). Without it, 2021 Irish Aid would be about €86.5 million short and 2022 total ODA about €880 million short.</p>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-imputed" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>Imputed country figures: how they are worked out</h3>
+      <p class="ia-cv-p">Most of Ireland's aid is not given to a named country. It goes to the EU budget, the World Bank and other development banks, UN agencies (such as UNHCR, UNICEF, UNDP and WFP), global funds (such as the Global Fund and GPE), pooled emergency funds (such as CERF), and the cost of hosting refugees in Ireland. The country pages can now show where that money ends up as well. These figures are kept apart from Ireland's own direct spending everywhere they appear: solid green is direct spend; hatched gold is imputed. There are two ways of working them out, and the <b>Imputed</b> switch in the bar at the top moves between them: <b>OECD</b> (the default, described here) and <b>Agency</b> (described in the next section). <b>Off</b> removes imputed figures from the whole viewer, leaving only direct spending. The page <a href="#imputed" class="im-open">Imputed figures, step by step</a> shows every number behind any country's figure.</p>
+      <ul>
+        <li><b>Refugees hosted in Ireland are linked to Ireland.</b> This money is spent in Ireland, so it appears under "Ireland (refugees hosted)". It is left out of the map's colour scale, the top 15 and the count of countries, so it does not swamp everything else.</li>
+        <li><b>2014 to 2024 use the OECD's own figures.</b> Each year the OECD works out each donor's "imputed multilateral aid": Ireland's share of each organisation's funding, multiplied by how much that organisation spent in each country. We use the OECD's figures for Ireland exactly as published (dataset DAC2A, "Imputed multilateral ODA", current prices). This covers the EU, the World Bank and regional development banks, UN agencies, global funds and pooled funds that the OECD counts as multilateral.</li>
+        <li><b>2025 is our estimate.</b> The OECD has not yet published 2025. We took Ireland's 2024 pattern from the OECD and scaled it by how much Ireland's core contributions to multilaterals changed from 2024 to 2025 in this viewer's data. It assumes each organisation spread its money across countries in 2025 as it did in 2024. The country panel labels these figures "Imputed (estimate)".</li>
+        <li><b>Converting to euro.</b> The OECD publishes in US dollars. We convert at the European Central Bank's average rate for each year. The table "How the imputed figure is built", at the end of each country view, shows this sum for every year.</li>
+        <li><b>Some money still cannot be placed.</b> Part of every organisation's spending is regional, global or administrative, so the OECD itself leaves some of Ireland's share unassigned. Ireland's own regional and global funding (for example to a region rather than a country, development education at home, and administration) is not imputed to countries either. The table below shows how much of each year's total is placed and how.</li>
+        <li><b>All ODA only.</b> The OECD figures cover all of Ireland's multilateral aid together. They cannot be split reliably between Irish Aid (Vote 27) and other departments, because the EU budget and the development banks spend very differently from UN agencies. So imputed figures appear only when Funding is set to All.</li>
+        <li><b>The OECD and IATI do not add up exactly.</b> The OECD works on a slightly different basis from Ireland's IATI data (for example, it averages some organisations over two years), so direct plus imputed will not exactly equal each year's total.</li>
+      </ul>
+      <div class="ia-tablewrap">
+        <table id="t-attrib" class="ia-cv-table" data-source="attribution" data-row-key="year">
+          <thead><tr>
+            <th data-field="year">Year</th>
+            <th class="n" data-field="total_eur">Total ODA</th>
+            <th class="n" data-field="direct_countries_eur">Direct to countries</th>
+            <th class="n" data-field="refugees_ireland_eur">Refugees in Ireland</th>
+            <th class="n" data-field="imputed_countries_eur">Imputed to countries</th>
+            <th class="n" data-field="not_attributed_eur">Not placed</th>
+            <th data-field="imputed_source">Imputed from</th>
+          </tr></thead>
+          <tbody class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <p class="ia-cv-p ia-cv-small">"Not placed" is the total less the three columns before it. It includes the part of Ireland's multilateral share that the OECD leaves unassigned, Ireland's own regional and global funding, and administration.</p>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-agency" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>Imputed by agency spending: the second method</h3>
+      <p class="ia-cv-p">This method starts from Ireland's own data rather than the OECD's. It takes every payment Ireland made to an international agency without naming a country, and spreads it across countries in the same proportions as that agency spent its own money that year. Payments whose title names a single country go to that country in full.</p>
+      <ul>
+        <li><b>What is included.</b> Every line in Ireland's IATI data that is not linked to a country is matched to the organisation that received it, using the receiving organisation and the title. That covers core funding (for example to UNICEF, UNDP, WFP, UNHCR and UNRWA), the EU budget share and the European Development Fund, the World Bank (IDA) and regional development funds, global funds (the Global Fund, Gavi, the Green Climate Fund, the Global Environment Facility, the Adaptation Fund), pooled emergency funds (CERF, the Peacebuilding Fund) and global humanitarian appeals. This is broader than the OECD method, which counts core contributions only.</li>
+        <li><b>Where each agency spends.</b> The agencies report their own spending by country to the OECD (dataset DAC2A, gross ODA disbursements by each multilateral, in US dollars). For each agency and year we work out what share of its spending went to each country. A share is of the agency's total spending, including regional and global work, so money an agency spends regionally stays unplaced.</li>
+        <li><b>The sum.</b> For each country: Ireland's payment to each agency × that agency's share for the country, added up across agencies. Exchange rates cancel out, because only shares are taken from the dollar figures. The build-up table at the end of each country view lists the main agencies behind each year's figure, and the step-by-step page lists every agency, every payment and every share.</li>
+        <li><b>The latest year.</b> Agencies have not yet reported 2025, so Ireland's 2025 payments are spread using each agency's 2024 pattern. Where an agency did not report a given year, its nearest earlier year is used (or its first year, for years before it started reporting).</li>
+        <li><b>What it cannot place.</b> Payments to organisations that do not report country spending to the OECD stay unplaced: the Global Partnership for Education, the European Investment Bank, CGIAR, the ICRC and the Red Cross movement, OCHA, the UN regular budget and peacekeeping, Irish and international NGOs, research bodies, administration, and refugee costs in Ireland. A few agencies report only part of their spending by country (for example FAO, UNEP and the ILO), so most of Ireland's payments to them stay unplaced too.</li>
+        <li><b>Why the two methods differ.</b> The OECD method counts core contributions only and averages some organisations' spending over two years. The agency method follows Ireland's actual payments year by year, including global appeals, so it tends to place more money and to move more from year to year, and it follows cash timing (for example, a payment made in December for the following year counts in the year it was paid).</li>
+        <li><b>Our matching is a judgement.</b> Matching payments to agencies relies on how organisations are named in Ireland's data. We checked the largest amounts by hand, but some small payments may be matched to the wrong organisation or missed.</li>
+      </ul>
+      <div class="ia-tablewrap">
+        <table id="t-agency" class="ia-cv-table" data-source="agency_contributions attribution" data-row-key="year">
+          <thead><tr>
+            <th data-field="year">Year</th>
+            <th class="n" data-field="contributed_eur">Paid to agencies, no country named</th>
+            <th class="n" data-field="placed_eur">Placed in countries: agency method</th>
+            <th class="n">Not placed</th>
+            <th class="n" data-field="imputed_countries_eur">Placed in countries: OECD method</th>
+          </tr></thead>
+          <tbody class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <p class="ia-cv-p ia-cv-small">"Paid to agencies" counts only payments to organisations we could identify; it leaves out NGOs, administration and refugee costs in Ireland. The OECD column is the OECD method's total for comparison; it starts from a different base (core contributions, as the OECD records them).</p>
+
+      <h4 class="ia-cv-h4" id="cv-agency-method">Detailed method, step by step</h4>
+      <ol class="ia-cv-steps">
+        <li><b>Ireland's payments.</b> For each calendar year, from Ireland's IATI data (reporting organisation XM-DAC-21-1, read through d-portal.org), we total disbursements and expenditure for every activity, and separately the part each activity assigns to a named country (two-letter country codes only; the placeholders "ZZ" and "998" count as no country). The difference is the activity's spending not linked to a country. Lines under €1,000 are ignored. Years published in thousands of euro (2014, 2023, 2024) are converted.</li>
+        <li><b>Timing.</b> As everywhere in this viewer, payments made in January 2024 against 2023 commitments (activities from the 2023 file dated 2024) are counted in 2023, in line with the annual report.</li>
+        <li><b>Who received it.</b> For each of those activities we read the full IATI record and take the receiving organisation named on its transactions. Each payment is matched to an agency by searching first the receiving organisation, then the activity title, then the activity's description for the agency's name or usual abbreviation (for example "World Food Programme" or "WFP", "IDA" or "International Development Association", "European Commission - Development Share of Budget"). Generic receivers ("Central Government", "Donor Government", "Miscellaneous suppliers", "NULL") are skipped and the title is used instead. When the receiver is the World Bank but the title names another fund (the Global Partnership for Education, the Global Environment Facility's Least Developed Countries Fund or Special Climate Change Fund, CGIAR, the Global Fund), the World Bank is only holding the money as trustee, so the payment is matched to the fund named in the title. Refugee costs in Ireland, the IBRD and IFC (which do not give ODA to countries), human rights offices and the Fund for Responding to Loss and Damage (no country spending in the OECD data) are deliberately left unplaced.</li>
+        <li><b>Payments that name one country.</b> Some payments to an agency are earmarked: their title says, for example, "UNRWA programme budget Palestine" or "UNRWA programme budget Lebanon", or the description says the money is for one country. Where the title names exactly one country, and the agency works there, the whole payment goes to that country instead of being spread. Only titles are used: descriptions often mention places in passing (for example "in Gaza and for operations in other fields"). Phrases that name a people, a region or an agency rather than a country ("Palestine refugees", "Lake Chad region", "African Development Bank") are ignored, and so are titles naming several countries. The table below shows how much was sent to a named country.</li>
+        <li><b>Where each agency spends.</b> From the OECD's DAC2A dataset (sdmx.oecd.org, measure 240 "Gross ODA", current US dollars) we read each agency's own disbursements by recipient, 2014 onwards. Only real countries count as recipients (regional and income-group totals such as "LDCs" or "ACP" are excluded). An agency's share for a country is its spending there divided by its spending to all recipients ("ALLR"), so the share of its regional and global work is never placed. Where an agency reports no "all recipients" figure for a year, we use the sum of its country spending divided by its usual country share in other years.</li>
+        <li><b>Which year's pattern.</b> Each payment uses the agency's pattern for the same year. If the agency has not reported that year, its nearest earlier year is used; for years before an agency started reporting, its first year. In practice 2025 payments use 2024 patterns. The table below shows which year was used for each agency.</li>
+        <li><b>Agencies that report under another name.</b> The Asian Development Fund is reported within the Asian Development Bank, so its payments use the Bank's pattern. Agencies with no country data at all (the Global Partnership for Education and the European Investment Bank) stay unplaced.</li>
+        <li><b>The sum.</b> Imputed(country, year) = Σ over agencies of Ireland's payment to the agency in that year × the agency's share for that country. Ireland itself is never a recipient. Country-years under €10,000 are left out. Because only shares are taken from the OECD's dollar figures, no exchange rate is needed.</li>
+        <li><b>Main agencies.</b> For each country and year we keep the three agencies that contribute most to the imputed figure, as a percentage of it. These appear in the build-up table at the end of each country view.</li>
+        <li><b>Refreshing.</b> The phone app's refresh script repeats every step above automatically (tools/imputed_agency.py), so the figures update when Ireland or the agencies publish new data. New or renamed agencies need adding to its matching list.</li>
+      </ol>
+      <div class="ia-agyear"><label class="ia-ctl-lab" for="ag-year">Agencies in</label><select id="ag-year" aria-label="Year for the agency table"></select></div>
+      <div class="ia-tablewrap">
+        <table id="t-agencies" class="ia-cv-table" data-source="agency_contributions" data-row-key="year,agency_code">
+          <thead><tr>
+            <th data-field="agency">Agency</th>
+            <th data-field="agency_code">OECD code</th>
+            <th class="n" data-field="contributed_eur">Paid by Ireland</th>
+            <th class="n" data-field="placed_eur">Placed in countries</th>
+            <th class="n" data-field="routed_eur">Of which to a named country</th>
+            <th class="n" data-field="pattern_year">Pattern year</th>
+          </tr></thead>
+          <tbody class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <p class="ia-cv-p ia-cv-small">"Placed" is less than "Paid" when the agency spends part of its money regionally or globally, or reports only some of its spending by country. "None" in the pattern year means the agency reports no country spending to the OECD.</p>
+    </article>
+
+    <div class="ia-cv-grid">
+    <article class="ia-card ia-cv-card" id="cv-crs">
+      <h3>OECD CRS data (the Source switch)</h3>
+      <ul>
+        <li><b>What it is.</b> The OECD's Creditor Reporting System (CRS) holds the official aid statistics that Ireland reports to the OECD each year, project by project. It is the basis for international comparisons. The switch shows Ireland's bilateral ODA from it: disbursements, current prices.</li>
+        <li><b>What changes.</b> The whole viewer switches. Headline totals and the "Who spent it" chart come from the OECD's DAC1 table (total, bilateral and multilateral ODA, and refugee costs in Ireland). Country figures, the map, sectors, rankings, the regional and thematic views, the grants list and the grant search come from the CRS. Imputed figures are the same in both, because they already come from the OECD.</li>
+        <li><b>Funding is fixed at All.</b> The OECD tables do not split Ireland's aid by department, so the Vote 27 and Other buttons are switched off while the OECD is chosen.</li>
+        <li><b>What the CRS leaves out.</b> Core contributions to multilaterals (including Ireland's share of the EU budget) are not listed project by project. In the grants list and search they appear as one line a year, taken from the DAC1 total, so the grant lines add up to total ODA; sector figures for them sit under "Unallocated / core multilateral".</li>
+        <li><b>Recipients.</b> The CRS gives the type of partner (NGO, multilateral organisation, public sector and so on), not the organisation's name, so grouping grants "by recipient" groups them by partner type.</li>
+        <li><b>Years.</b> The OECD publishes project detail a year in arrears: CRS figures run from 2014 to the latest year it has published (2024 at the last update), so the year range stops there while the OECD is chosen.</li>
+        <li><b>How it compares.</b> For most years country figures agree with IATI to within €50,000 for nearly every country. The CRS is more complete for 2014 and 2021 (2021 is the year with missing civil society funding in IATI, and the CRS has it by country) and has about €13.5 million more for Ukraine in 2024.</li>
+        <li><b>Irish Aid (Vote 27) and other ODA.</b> In CRS mode, lines reported by the Department of Foreign Affairs count as Irish Aid, except refugee costs in Ireland; lines from other departments count as Other. This is close to, but not exactly, the budget-code split used with IATI.</li>
+        <li><b>Conversion.</b> The CRS is in US dollars; it is converted to euro at the ECB annual average rate for each year, as for the imputed figures.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-themes">
+      <h3>Regions and themes</h3>
+      <ul>
+        <li><b>Sub-Saharan Africa</b> is the OECD's regional grouping of 49 countries. <b>Least developed countries</b> are the 44 on the current UN list as used by the OECD; countries that have graduated are left out for every year.</li>
+        <li><b>Fragile and extremely fragile contexts</b> follow the OECD's States of Fragility 2025: 18 extremely fragile and 43 highly fragile contexts. The same list is used for every year, so it shows Ireland's support to today's fragile contexts over time, not to the contexts listed in each year's edition.</li>
+        <li>Group figures count only country-allocated spending. Regional programmes that are not tied to one country (for example "Africa, regional") are not in them.</li>
+        <li><b>Themes</b> use OECD DAC sector codes: education 111–114; health 121–123 plus population and reproductive health 130; humanitarian 520 and 720–740. A theme's share is of all spending in the source chosen, which includes refugee costs in Ireland and, with IATI, core multilateral contributions.</li>
+        <li><b>Gender equality</b> uses the OECD gender equality policy marker, which is only in the CRS: "principal" means gender equality is the main objective, "significant" that it is an important but secondary one. The share is of spending the marker was applied to. It always uses CRS data, so it stops at the latest CRS year.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-gaps">
+      <h3>Years with gaps or corrections</h3>
+      <ul>
+        <li><b>2021: missing civil society funding added as an estimate.</b> Ireland's 2021 IATI file has about half as many items as other years (1,283 against about 2,500). The gap is almost all Irish Aid funding through civil society organisations (budget code B2): €11.8 million is published for 2021, against €90.1 million in 2020 and €101.5 million in 2022. We have added the difference between the annual report's Irish Aid total and the published data, €86.5 million, and spread it across sectors in the same proportions as civil society funding in 2020 and 2022. It is in the totals, the Vote 27 figures and the sector chart, but not in any country, because we cannot tell which countries it went to. So 2021 country figures are still too low for countries with large NGO programmes.</li>
+        <li><b>2022: Ukrainian refugee costs added from the annual report.</b> About €880 million spent on Ukrainian refugees in their first year in Ireland was never published to IATI. The annual report gives total ODA with and without these costs, and we have added the difference (€880.0 million) as refugee costs in Ireland. It counts as "Other" ODA and appears under "Ireland (refugees hosted)".</li>
+        <li><b>2023 and 2024 have been corrected.</b> About €71.6 million of Ireland's 2023 contributions (for example to UNHCR, UNICEF and the European Development Fund) was paid in January 2024. The published data dates them 2024, but the annual report counts them in 2023, so we have moved them back to 2023.</li>
+        <li><b>The latest year is marked with an asterisk (*).</b> It matches the annual report, but Ireland can still revise it.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-source">
+      <h3>Where the data comes from</h3>
+      <ul>
+        <li>Unless the Source switch is set to OECD CRS, everything comes from the International Aid Transparency Initiative (IATI). This is a public database where donors publish details of their aid.</li>
+        <li>Ireland's data is published by the Department of Foreign Affairs. We read it through a free public service called d-portal.</li>
+        <li>The data is a snapshot taken on the "Last updated" date in the header (see also the technical notes at the end of this page). Ireland updates its IATI data from time to time and can correct past years, so figures here may change after the next refresh.</li>
+        <li>The official figures in the table above are copied from the annual report, not from IATI.</li>
+        <li>This is an unofficial viewer. It is not a Government of Ireland publication, and the harp on it is a decoration, not the state emblem.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-official">
+      <h3>How the totals are counted</h3>
+      <ul>
+        <li>Ireland's official aid total is the ODA figure reported to the OECD and published in the Irish Aid Annual Report. That is the number to quote.</li>
+        <li>Here we add up money actually paid out ("disbursements") and money spent directly ("expenditure"). Promises to pay later ("commitments") and budgets are left out.</li>
+        <li>The OECD has its own rules for counting some items, such as loans and payments to international banks. For Ireland these make little difference, but they are one reason other published totals can differ slightly.</li>
+        <li>Totals include all of government, not just Irish Aid: the EU budget share, other departments, and the cost of hosting refugees in their first year.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-years">
+      <h3>Years and dates</h3>
+      <ul>
+        <li>Each payment is counted in the calendar year it was made, except for the 2023 contributions described under "Years with gaps or corrections".</li>
+        <li>Ireland's IATI data starts in 2013, but 2013 is incomplete, so the viewer starts in 2014.</li>
+        <li>In 2014, 2023 and 2024, Ireland published its figures in thousands of euro rather than euro. We have converted them so all years are in euro. If a year ever looks a thousand times too small or too big, this is the likely cause.</li>
+        <li>In 2018, one payment was published without an amount. It is left out, and Irish Aid for 2018 is about €1 million higher here than in the report.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-vote">
+      <h3>Irish Aid (Vote 27) and other ODA</h3>
+      <ul>
+        <li>The IATI data does not say which Vote paid for each item. We worked it out from the codes Ireland puts in each item's reference number. Checked against the annual report, this split is within about €1 million in every year (2021 after the civil society estimate described above).</li>
+        <li>Items with Irish Aid programme codes count as Vote 27. Items coded to other departments, the EU budget share and the cost of supporting refugees in Ireland count as "Other".</li>
+        <li>From 2021 the codes name the department. Before 2021 they only say "not Irish Aid", so the "Who spent it" chart groups those items by department from their titles. That grouping is our best judgement and may be wrong for some items. It does not affect the Vote 27 total.</li>
+        <li>A small number of items could not be linked to a department and are shown as "Other departments". In 2015, one very large unlabelled item has been treated as the EU budget share because it fits that pattern.</li>
+        <li>These figures follow payments, not the Government's accounts, so they will not match the Appropriation Accounts to the euro.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-countries">
+      <h3>Countries and the map</h3>
+      <ul>
+        <li>Direct country figures only include money linked to a named country in Ireland's data. Money for a region (such as "West Africa"), for global programmes, or core funding to UN agencies and other organisations is not counted under any country. With the Imputed switch on, the map, the country panel and the regional views add an estimate of the multilateral part; see "Imputed country figures" above.</li>
+        <li>When one item covers several countries, Ireland states a percentage for each, and we split the money by those percentages.</li>
+        <li>2014 has very little country detail, because most of that year's money was published without a country. Country comparisons with 2014 are not reliable.</li>
+        <li>The 2021 civil society estimate is not assigned to countries, so some countries, especially those with large NGO programmes, show less in 2021 than they really received.</li>
+        <li>Some small island states are too small to see on the map. They are in the table on the main page.</li>
+        <li>The map outlines are approximate and say nothing about any border or territorial dispute.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-sectors">
+      <h3>Sectors</h3>
+      <ul>
+        <li>Every item carries one or more OECD sector codes. We have grouped these into about twenty broad headings, such as Health, Education and Humanitarian. Others could group them differently.</li>
+        <li>"Unallocated / core multilateral" is mostly Ireland's share of the EU budget and general contributions to UN agencies and development banks. That money is spent on many things, but the data cannot say which.</li>
+        <li>"Humanitarian" includes emergency food aid.</li>
+        <li>"Refugees hosted in Ireland" is the cost of supporting people who arrived in Ireland, which international rules allow countries to count as aid for their first year. It grew sharply from 2022 because of the arrivals from Ukraine. The 2022 Ukrainian costs were not published to IATI and have been added from the annual report.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-grants">
+      <h3>The grants list</h3>
+      <ul>
+        <li>The grants list in the country view covers every year from 2014 and follows the year chosen on the map; it shows items linked to that country. 2014 has very few, because most of that year's spending was published without a country.</li>
+        <li><b>Search grants</b> (in the header and the bar) searches every grant line, including spending not tied to one country: core contributions, global and regional programmes, administration and refugee costs in Ireland. With IATI these add up to the totals in every year except 2021 and 2022, where the gap-filled amounts (see Years with gaps) have no grant lines.</li>
+        <li>Tap a grant to read its description, as Ireland published it, with a link to the full record on d-portal. Many descriptions only repeat the title; where Ireland published nothing more, the viewer says so. Long descriptions are shortened.</li>
+        <li>The recipient is the organisation named as receiving the payment. We have tidied names so the same organisation appears the same way each time.</li>
+        <li>Small grants managed by embassies are recorded as paid to the embassy. The actual partner is usually named in the grant title instead.</li>
+        <li>Programme grants to Irish NGOs all have the same general title in the data, so the recipient column is the useful part.</li>
+        <li>Where a grant covers several countries or sectors, it appears once for each, split by the stated percentages.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-money">
+      <h3>Money and rounding</h3>
+      <ul>
+        <li>All amounts are in euro at the prices of the day. They are not adjusted for inflation, so growth over ten years looks larger than it is in real terms.</li>
+        <li>Figures are rounded to two decimal places of a thousand, million or billion. Totals may not add up exactly because of rounding.</li>
+        <li>The phone app shows the data as it was at its last update. It does not fetch new data on its own.</li>
+      </ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="cv-check">
+      <h3>Checking a figure</h3>
+      <ul>
+        <li>For headline totals and Irish Aid by year: the Irish Aid Annual Report, Annex 3.</li>
+        <li>For Vote 27 in the Government's accounts: the Revised Estimates for Public Services and the Appropriation Accounts.</li>
+        <li>For a single project: search for it on d-portal.org or the IATI website, which show the original records.</li>
+        <li>If something looks wrong here, it may be a problem in the published data rather than in this viewer. The Department's IATI team is the right place to raise it.</li>
+      </ul>
+    </article>
+    </div>
+    <article class="ia-card ia-notes ia-cv-about" id="method">
+      <h3>About this data: technical notes</h3>
+    <ul>
+      <li>Source: IATI data published by Ireland's Department of Foreign Affairs (reporting organisation XM-DAC-21-1), queried through d-portal.org on <span class="iy-snap"></span>. Figures are disbursements and expenditure by transaction date, in euro. Ireland's published IATI data starts in 2013; 2013 is incomplete, so the viewer starts at 2014.</li>
+      <li>Some years of Ireland's IATI files (2014, 2023 and 2024 so far) report values in thousands of euro; these are converted to euro so all years are comparable. In 2018 one expenditure line was published without a value and is left out. Country detail for 2014 is thin: most of that year's spending was published without a country.</li>
+      <li>Totals include whole-of-government ODA lines such as the EU budget share, in-donor refugee costs and administration, so they are broader than the Irish Aid programme alone.</li>
+      <li>The Funding switch separates Irish Aid (Vote 27) from the rest. Ireland's IATI file does not name the Vote, so the split uses the budget code in each activity identifier: Irish Aid programme codes (A1 administration, B1 bilateral, B2 civil society, B3 humanitarian, D1 EU and other funds, E1 UN and similar) count as Vote 27; activities coded to other departments (Finance, Agriculture, Climate, Health and others), the EU budget share and in-donor refugee costs (and lines marked non-DCAD or non-DCD ODA in the 2014–2023 files) count as other. Before 2021 the files do not name the department, so other ODA is grouped by department from each line's title. These figures follow IATI reporting dates and will not match the Vote 27 outturn in the Appropriation Accounts exactly.</li>
+      <li>Country figures count only spending allocated to a named country, split by its stated percentage; regional and global funding is excluded. Country sector breakdowns follow the year chosen on the map. 2025 reflects what was published by the query date.</li>
+      <li>Map outlines: Natural Earth via world.geo.json (public domain). Boundaries are approximate and do not imply any position on borders.</li>
+      <li>The grants list shows each year's disbursements per activity as titled in Ireland's IATI file, with the recipient named in each transaction's receiver field (names tidied for consistency). Embassy small grants are recorded as paid via the embassy, so the partner appears in the grant title instead. A grant spanning several sectors or countries is split by its stated percentages. Programme grants to Irish NGOs carry a generic title, but the recipient column names the NGO.</li>
+      <li>Checked against Annex 3 of the Irish Aid Annual Report 2025: totals and Irish Aid (Vote 27) match to within about €1 million in most years. Two years had gaps in the published data, now filled: about €86.5 million of 2021 Irish Aid civil society funding is missing from the 2021 file and has been added as an estimate (in totals and sectors, not countries), and €880.0 million of 2022 first-year Ukrainian refugee costs, never published to IATI, has been added from the report. About €71.6 million of 2023 contributions paid in January 2024 has been moved back to 2023, as in the report.</li>
+      <li>IATI figures can differ from Ireland's official OECD DAC statistics and annual reports, which remain the authoritative totals.</li>
+      <li>This is an unofficial viewer of public IATI data, not an official Government of Ireland publication.</li>
+    </ul>
+    </article>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+  </section>
+  <section id="grantsearch" class="ia-gs" hidden>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+    <h2 class="ia-cv-title">Search all grants</h2>
+    <p class="ia-cv-lead" id="gs-lead">Every grant line in Ireland's data, for every country and year, including spending that is not tied to one country. Filter by year, place, sector, recipient and size, then tap a grant to read its description.</p>
+    <div class="ia-card ia-gs-filters" id="gs-filters">
+      <label class="wide">Search titles, recipients and descriptions<input type="search" id="gs-q" placeholder="For example: nutrition, Concern, UNICEF, Sierra Leone" autocomplete="off"></label>
+      <label>From<select id="gs-from"></select></label>
+      <label>To<select id="gs-to"></select></label>
+      <label>Country or place<select id="gs-place"></select></label>
+      <label>Region or group<select id="gs-group">
+        <option value="">All</option><option value="SSA">Sub-Saharan Africa</option><option value="LDC">Least developed countries</option><option value="FRAGILE">Fragile contexts</option><option value="EXTREME">Extremely fragile contexts</option><option value="NONE">Not country-specific</option>
+      </select></label>
+      <label>Sector<select id="gs-sector"></select></label>
+      <label id="gs-rec-l">Recipient<select id="gs-rec"></select></label>
+      <label>Size<select id="gs-min">
+        <option value="0">Any amount</option><option value="10000">€10,000 or more</option><option value="100000">€100,000 or more</option><option value="1000000">€1 million or more</option><option value="10000000">€10 million or more</option>
+      </select></label>
+      <label id="gs-gen-l" hidden>Gender marker<select id="gs-gen">
+        <option value="">Any</option><option value="pm">Principal or significant</option><option value="Principal">Principal</option><option value="Significant">Significant</option><option value="Not targeted">Not targeted</option>
+      </select></label>
+      <div class="acts"><button type="button" id="gs-reset">Clear filters</button><button type="button" id="gs-csv">Download results (CSV)</button></div>
+    </div>
+    <section class="ia-tiles" id="gs-tiles">
+      <div class="ia-card ia-tile"><div class="lab">Grant lines found</div><div class="big" id="gs-n" data-source="grants">—</div><div class="sub" id="gs-n-s">—</div></div>
+      <div class="ia-card ia-tile"><div class="lab">Total</div><div class="big" id="gs-sum" data-source="grants">—</div><div class="sub" id="gs-sum-s">—</div></div>
+      <div class="ia-card ia-tile"><div class="lab">Largest recipient</div><div class="big ia-gs-top" id="gs-top" data-source="grants">—</div><div class="sub" id="gs-top-s">—</div></div>
+    </section>
+    <div class="ia-grid">
+      <div class="ia-card"><h3 class="ia-gs-h">By year</h3><div class="ia-chart" id="gs-years" data-source="grants" style="min-height: 180px"></div></div>
+      <div class="ia-card"><h3 class="ia-gs-h">By sector</h3><div class="ia-chart auto" id="gs-secs" data-source="grants"></div></div>
+    </div>
+    <div class="ia-card" id="gs-res">
+      <div class="ia-gs-reshead"><h3 class="ia-gs-h" id="gs-res-h">Grants</h3><span class="ia-ctl-lab">Sort</span><span class="ia-seg" id="gs-sort" role="group" aria-label="Sort grants"><button type="button" data-s="eur">Largest</button><button type="button" data-s="year">Newest</button><button type="button" data-s="title">A–Z</button></span></div>
+      <div class="ia-tablewrap" style="max-height: none">
+        <table id="t-gs" data-source="grants" data-row-key="key">
+          <thead><tr><th data-field="year">Year</th><th data-field="title">Grant</th><th class="opt">Country or place</th><th class="opt" data-field="recipient" id="gs-th-rec">Recipient</th><th class="opt2" data-field="category">Sector</th><th class="n" data-field="eur">Amount</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="ia-gs-more"><button type="button" id="gs-more" hidden>Show 100 more</button></p>
+    </div>
+  </section>
+
+  <section id="imputed" class="ia-cv ia-im" hidden>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+    <h2 class="ia-cv-title">Imputed figures, step by step</h2>
+    <p class="ia-cv-lead">Most of Ireland's aid goes to the EU, the World Bank, UN agencies and global funds without naming a country. Imputed figures estimate how much of that money was spent in each country. This page shows every number behind the figure for any country and year: the payments Ireland made, the figures the agencies reported to the OECD, each share and each sum, with checks that the parts add up to the figure the viewer shows.</p>
+    <div class="ia-card ia-im-pick" id="im-pick">
+      <label>Country<select id="im-country" data-source="imputed imputed_agency"></select></label>
+      <label>Year<select id="im-year"></select></label>
+      <p class="ia-im-using" id="im-using"></p>
+    </div>
+    <nav class="ia-cv-toc" aria-label="On this page">
+      <a href="#im-idea">The idea</a><a href="#im-agency-card">Agency method</a><a href="#im-oecd">OECD method</a><a href="#im-compare">Both methods compared</a><a href="#im-year-card">Where the money went</a><a href="#im-lookup">Look up an agency</a>
+    </nav>
+
+    <article class="ia-card ia-cv-card" id="im-idea">
+      <h3>The idea, with this country's largest example</h3>
+      <div id="im-flow" class="ia-im-flow" data-source="imputed_agency_detail agency_contributions"></div>
+      <p class="ia-cv-p" id="im-example"></p>
+      <p class="ia-cv-p ia-im-small">Imputed figures are kept apart from Ireland's direct spending throughout the viewer (hatched gold, not solid green). They are estimates: the agencies do not track which donor's euro paid for which project, so each donor is credited with its proportional share. The OECD uses the same idea for its official imputed figures.</p>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="im-agency-card">
+      <h3>Agency method: rebuilt here from the raw figures <span class="ia-im-tag" id="im-a-tag"></span></h3>
+      <ol class="ia-im-steps" id="im-a-steps"></ol>
+      <div class="ia-tablewrap" style="max-height: none">
+        <table id="t-im-agency" class="ia-im-t ia-cv-table" data-source="imputed_agency_detail agency_contributions agency_lines" data-row-key="agency_code">
+          <thead><tr>
+            <th>Agency</th>
+            <th class="n">A. Ireland paid the agency</th>
+            <th class="n">B. Agency spent in <span class="im-cn">—</span></th>
+            <th class="n">C. Agency spent everywhere</th>
+            <th class="n">D. Share (B ÷ C)</th>
+            <th class="n imp">Ireland's part (A × D)</th>
+          </tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <p class="ia-im-check" id="im-a-check" role="status"></p>
+      <div class="ia-im-acts"><button type="button" id="im-a-open">Show all payment lines</button><button type="button" id="im-csv">Download this working (CSV)</button></div>
+      <ul class="ia-ibnote" id="im-a-notes"></ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="im-oecd">
+      <h3>OECD method: the OECD's published figure, converted to euro <span class="ia-im-tag" id="im-o-tag"></span></h3>
+      <ol class="ia-im-steps" id="im-o-steps"></ol>
+      <div class="ia-tablewrap" style="max-height: none" id="im-o-corewrap">
+        <table id="t-im-core" class="ia-im-t ia-cv-table" data-source="imputed_core">
+          <thead><tr><th>Core contributions to multilaterals</th><th class="n" id="im-core-y0">—</th><th class="n" id="im-core-y1">—</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <ul class="ia-ibnote" id="im-o-notes"></ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="im-compare">
+      <h3>Both methods compared · <span class="im-cn">—</span></h3>
+      <p class="ia-cv-p ia-im-small">The two methods start from different numbers, so they rarely match exactly. The OECD uses each agency's total core funding and Ireland's share of it, averages some agencies over two years, and covers every organisation it classes as multilateral. The agency method uses Ireland's own payments in each year, only for the agencies it can recognise in Ireland's data. A large gap in one year usually means a single agency (often the EU or the World Bank) is treated differently.</p>
+      <div class="ia-tablewrap" style="max-height: none">
+        <table id="t-im-compare" class="ia-im-t" data-source="imputed imputed_agency country_years" data-row-key="year">
+          <thead><tr><th>Year</th><th class="n opt">Direct spend</th><th class="n imp">Imputed: OECD</th><th class="n imp">Imputed: agency</th><th class="n">Difference</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="im-year-card">
+      <h3>Where Ireland's money went in <span class="im-yl">—</span>: all countries together</h3>
+      <p class="ia-cv-p ia-im-small">Every payment in Ireland's data that is not linked to a country, grouped by the agency it was matched to. "Placed in countries" adds up that agency's part of every country's imputed figure; the rest is the agency's regional, global and administrative spending, which no country is credited with. Tap an agency to look it up below.</p>
+      <div class="ia-tablewrap" style="max-height: 34rem">
+        <table id="t-im-year" class="ia-im-t" data-source="agency_contributions agency_lines" data-row-key="agency_code">
+          <thead><tr><th>Matched to</th><th class="n">Ireland paid</th><th class="n opt">Pattern year</th><th class="n imp">Placed in countries</th><th class="n opt">Not placed</th><th class="n opt2">Share placed</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <ul class="ia-ibnote" id="im-y-notes"></ul>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="im-lookup">
+      <h3>Look up an agency</h3>
+      <div class="ia-im-pick ia-im-pick2"><label>Agency<select id="im-agency"></select></label></div>
+      <div id="im-ag-sum" class="ia-cv-p"></div>
+      <div class="ia-grid ia-im-grid">
+        <div>
+          <h4 class="ia-im-h4">Ireland's payments matched to it · <span class="im-yl">—</span></h4>
+          <div class="ia-tablewrap" style="max-height: 26rem"><table id="t-im-lines" class="ia-im-t" data-source="agency_lines"><thead><tr><th>Payment line in Ireland's IATI data</th><th class="n">Amount</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div>
+          <h4 class="ia-im-h4">Where its money was spent · <span id="im-ag-py">—</span></h4>
+          <div class="ia-tablewrap" style="max-height: 26rem"><table id="t-im-where" class="ia-im-t" data-source="imputed_agency_detail agency_contributions"><thead><tr><th>Country</th><th class="n opt">Agency spent</th><th class="n">Share</th><th class="n imp">Ireland's part</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="ia-card ia-cv-card" id="im-sources">
+      <h3>Sources</h3>
+      <ul>
+        <li><b>Ireland's payments:</b> Ireland's IATI data (reporting organisation XM-DAC-21-1), every transaction not linked to a country, from d-portal.org. Each line links to its record on d-portal. Lines under €1,000 are left out.</li>
+        <li><b>Agency spending:</b> OECD DAC2A, measure 240 "Gross ODA", current US dollars, each agency as the donor, all recipients (<a href="https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&amp;df[id]=DSD_DAC2%40DF_DAC2A&amp;df[ag]=OECD.DCD.FSD" target="_blank" rel="noopener">OECD Data Explorer</a>).</li>
+        <li><b>OECD imputed figures:</b> OECD DAC2A, measure 106 "Imputed multilateral ODA", Ireland as the donor, current US dollars (same dataset).</li>
+        <li><b>Exchange rates:</b> European Central Bank, annual average US dollars per euro.</li>
+        <li><b>Repeatable:</b> the viewer's refresh scripts (tools/imputed.py and tools/imputed_agency.py) recompute every number on this page from those sources.</li>
+      </ul>
+    </article>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+  </section>
+
+  <section id="contact" class="ia-cv ia-ct" hidden>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+    <h2 class="ia-cv-title">Contact</h2>
+    <p class="ia-cv-lead">A question about a figure, a correction, or an idea for the viewer? Write it below and press Send.</p>
+    <article class="ia-card ia-cv-card">
+      <form class="ia-ct-form" id="ct-form" name="contact" novalidate>
+        <p class="ia-ct-hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" id="ct-hp" tabindex="-1"></label></p>
+        <div class="ia-ct-row">
+          <label>Your name (optional)<input type="text" id="ct-name" name="name" autocomplete="name" maxlength="80"></label>
+          <label>Your email, for a reply (optional)<input type="email" id="ct-email" name="email" autocomplete="email" maxlength="120"></label>
+        </div>
+        <div class="ia-ct-row">
+          <label>What is it about?
+            <select id="ct-topic" name="topic">
+              <option>Question about a figure</option>
+              <option>Correction to the data</option>
+              <option>Suggestion for the viewer</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Country or page it relates to (optional)<input type="text" id="ct-ref" name="relates_to" maxlength="80"></label>
+        </div>
+        <label>Your query<textarea id="ct-msg" name="message" maxlength="1500" required></textarea></label>
+        <span class="ia-ct-count" id="ct-count">0 / 1,500</span>
+        <div class="ia-ct-actions">
+          <button type="submit" class="ia-ct-send" id="ct-send" aria-disabled="true">Send</button>
+        </div>
+        <p class="ia-ct-status" id="ct-status" role="status"></p>
+        <p class="ia-ct-to">Your message goes to the author of the viewer. Your email address is only used to reply to you.</p>
+      </form>
+    </article>
+  </section>
+  <section id="news" class="ia-cv ia-nw" hidden>
+    <p class="ia-cv-back"><a href="#global" class="cv-back">← Back to the dashboard</a></p>
+    <h2 class="ia-cv-title">News</h2>
+    <p class="ia-cv-lead">The latest news on Irish Aid and Ireland's overseas development and humanitarian funding, gathered from news outlets, gov.ie and ReliefWeb. Newest first; filter by word or source.</p>
+    <article class="ia-card ia-cv-card"><div id="nw-root"><p class="an-note">Loading…</p></div></article>
+  </section>
+  <footer class="ia-disclaimer">
+    <p><b>Disclaimer.</b> This is an independent, unofficial analysis tool. It is not a publication of the Department of Foreign Affairs, Irish Aid or the Government of Ireland, and does not represent their views or official statistics.</p>
+    <p>Figures are drawn from publicly available data published to IATI (via d-portal.org), the OECD (DAC and CRS) and Irish Aid annual reports. Some figures, including imputed multilateral shares, gap fills and regional and thematic groupings, are estimates produced by this tool's own methods and may differ from official totals. See Data caveats for details.</p>
+    <p>The analysis is provided as is, for information only, and is subject to verification. While care has been taken, no guarantee is given that it is complete, accurate or up to date, and no liability is accepted for any use made of it. For official figures, please refer to the Irish Aid Annual Report and OECD statistics.</p>
+    <p>If you register, your email address is used only to manage your access to this site and is never shared.</p>
+  </footer>
+  <div class="ia-tip" id="tip"></div>
+</div>
+</div>
+<script src="vendor/firebase-app-compat.js?v=a959c475"></script>
+<script src="vendor/firebase-auth-compat.js?v=dccc813e"></script>
+<script src="auth-config.js?v=75574241"></script>
+<script src="gate.js?v=a33101e1"></script>
+<script src="vendor/d3.min.js?v=69faba9d"></script>
+<script src="data/data.js?v=54bb1687"></script>
+<script src="shim.js?v=a505eb0a"></script>
+<script src="relay.js?v=4a9d66c1"></script>
+<script src="news.js?v=05245467"></script>
+<script src="app.js?v=3b2f7dcb"></script>
+<script src="report.js?v=6f0666a3"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () {}); });
+  // when a new version takes over, reload once so code and data match
+  var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+}
+</script>
+</body>
+</html>
