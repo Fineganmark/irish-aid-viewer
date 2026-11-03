@@ -1458,6 +1458,8 @@ $('t-impbuild').querySelector('tbody').addEventListener('click', ev => {
   dash.setParams({ page: 'imputed', imyear: Number(tr.dataset.key) }); dash.setLink('imputed'); window.scrollTo({ top: 0 });
 });
 dash.onData(render);
+// the PDF overview (report.js) builds its agency-method working from these, so it matches this page exactly
+window.IA_IMPWORK = { index, working, XL };
 })();
 })();
 
