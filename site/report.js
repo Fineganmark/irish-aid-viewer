@@ -178,12 +178,13 @@
       doc.splitTextToSize(T(t), w).forEach(function (ln) { need(lh); doc.text(ln, x, y); y += lh; });
       y += o.after === undefined ? 2.2 : o.after;
     };
-    var bullets = function (items) {
-      items.forEach(function (it) {
+    var bullets = function (items, num) {
+      items.forEach(function (it, i) {
         font('normal', 9.5, INK);
         var lines = doc.splitTextToSize(T(it), CW - 5), lh = 4.45;
         need(lh * Math.min(2, lines.length));
-        doc.setFillColor(GREEN); doc.circle(M + 1.3, y - 1.1, 0.7, 'F');
+        if (num) { font('bold', 9.5, GREEN); doc.text(String(i + 1) + '.', M, y); font('normal', 9.5, INK); }
+        else { doc.setFillColor(GREEN); doc.circle(M + 1.3, y - 1.1, 0.7, 'F'); }
         lines.forEach(function (ln) { need(lh); doc.text(ln, M + 5, y); y += lh; });
         y += 1.2;
       });
@@ -504,18 +505,24 @@
       });
     } else P.para('The OECD records no imputed multilateral aid from Ireland to ' + n + ' in ' + span + '.');
 
-    P.h3('Method 2: agency spending');
+    P.h3('Method 2: agency spending, step by step');
+    P.para('This is the method set out on the viewer\'s page "Imputed figures, step by step" (the How? link next to the Imputed switch). The PDF uses the same working, so its figures match that page exactly.', { size: 8.6, color: MUTED });
     P.bullets([
-      'This method starts from Ireland\'s own data. It takes every payment Ireland made to an international agency without naming a country (core funding, the EU budget share, the World Bank\'s IDA, global funds, pooled emergency funds and global appeals) and spreads it across countries in the same proportions as that agency spent its own money that year.',
-      'Each agency\'s spending by country comes from what it reports to the OECD (dataset DAC2A, gross ODA disbursements, US dollars). An agency\'s share for ' + n + ' is its spending there divided by its spending to all recipients, so the part it spends regionally or globally is never placed in any country. Because only shares are used, no exchange rate is needed.',
-      'Imputed(' + n + ', year) = the sum, over all agencies, of Ireland\'s payment to the agency that year × the agency\'s share for ' + n + '. Payments whose title names a single country go to that country in full. Country-years under €10,000 are left out.',
-      'Where an agency has not yet reported a year, its nearest earlier year\'s pattern is used (in practice, the latest year uses the previous year\'s patterns).',
-      'Matching payments to agencies relies on how organisations are named in Ireland\'s data. The largest amounts were checked by hand, but some small payments may be matched to the wrong organisation or missed.'
-    ]);
+      'Ireland\'s payments. For each calendar year the viewer totals every payment in Ireland\'s IATI data (reporting organisation XM-DAC-21-1) and the part of each payment assigned to a named country. The difference is the spending not linked to any country. Lines under €1,000 are ignored. Payments made in January against the previous year\'s commitments count in the previous year, in line with the annual report.',
+      'Who received it. Each payment is matched to an agency by looking for the agency\'s name or usual abbreviation, first in the receiving organisation, then in the payment\'s title, then in its description (for example "World Food Programme" or "WFP", "IDA", "European Commission - Development Share of Budget"). Generic receivers such as "Central Government" or "Miscellaneous suppliers" are skipped and the title is used instead.',
+      'Trustee rule. When the receiver is the World Bank but the title names another fund (the Global Partnership for Education, the Global Environment Facility\'s Least Developed Countries Fund or Special Climate Change Fund, CGIAR, the Global Fund), the World Bank is only holding the money as trustee, so the payment is matched to the fund named in the title.',
+      'Left unplaced on purpose. Refugee costs in Ireland, the World Bank\'s IBRD, IFC and MIGA (which do not give ODA to countries), human rights offices and the Fund for Responding to Loss and Damage (no country spending in the OECD data) are not placed in any country.',
+      'Payments that name one country. Where a payment\'s title names exactly one country, and the agency works there, the whole payment goes to that country instead of being spread (for example "UNRWA programme budget Lebanon"). Only titles are used, and titles naming a people, a region or several countries are ignored.',
+      'Where each agency spends. Each agency\'s own disbursements by recipient come from what it reports to the OECD (dataset DAC2A, measure 240 "Gross ODA", current US dollars). Only real countries count as recipients. The agency\'s share for ' + n + ' is its spending there divided by its spending to all recipients, so the part it spends regionally or globally is never placed. If an agency reports no all-recipients total for a year, it is estimated from its usual ratio of country to total spending in other years.',
+      'Which year\'s pattern. Each payment uses the agency\'s pattern for the same year. If the agency has not reported that year, its nearest earlier year is used; before an agency started reporting, its first year. The Asian Development Fund uses the Asian Development Bank\'s pattern. Agencies with no country data (the Global Partnership for Education, the European Investment Bank) stay unplaced.',
+      'The sum. Imputed(' + n + ', year) = the sum over agencies of (what Ireland paid the agency, not counting payments named for one country) × (the agency\'s share for ' + n + '), plus any payments whose title names ' + n + '. Ireland itself is never a recipient. Country-years under €10,000 are left out. Because only shares are taken from the dollar figures, no exchange rate is needed.'
+    ], true);
+    P.para('Matching payments to agencies relies on how organisations are named in Ireland\'s data. The largest amounts were checked by hand, but some small payments may be matched to the wrong organisation or missed.', { size: 8.6, color: MUTED });
     var arows = ys.filter(function (y) { return G.impA.has(y); }).map(function (y) { var r = G.impA.get(y); return [G.ylab(y), eur(Number(r.eur)), r.main_channels || '—']; });
     if (arows.length) {
       P.table(['Year', 'Imputed (€)', 'Main agencies behind the figure (share of it)'], arows, { columnStyles: { 0: { cellWidth: 16 }, 1: { halign: 'right', cellWidth: 28, fontStyle: 'bold' } }, didParseCell: function (c) { if (c.section === 'head' && c.column.index === 1) c.cell.styles.halign = 'right'; } });
     } else P.para('The agency method places none of Ireland\'s agency payments in ' + n + ' in ' + span + '.');
+    agencyWorking(G, P);
 
     var so = d3.sum(ys, function (y) { return G.impO.has(y) ? Number(G.impO.get(y).eur) : 0; }), sa = d3.sum(ys, function (y) { return G.impA.has(y) ? Number(G.impA.get(y).eur) : 0; });
     if (so || sa) {
@@ -529,6 +536,7 @@
     ]);
     var a = G.attr;
     if (a) {
+      P.need(48);
       P.h3('Ireland\'s total ODA in ' + G.ylab(Number(a.year)) + ': how much is placed in countries');
       var t = Number(a.total_eur), row = function (l, v) { return [l, eur(v), pct(v / t, 1)]; };
       P.table(['Part of the total', 'Amount', 'Share'], [
@@ -540,6 +548,50 @@
         ['Total ODA in Ireland\'s IATI data', eur(t), '100%']
       ], { columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right', cellWidth: 18 } }, didParseCell: function (c) { if (c.section === 'body' && c.row.index === 5) c.cell.styles.fontStyle = 'bold'; if (c.section === 'head' && c.column.index > 0) c.cell.styles.halign = 'right'; } });
     }
+  }
+
+  // the agency-method working for the report's last year, built with the same code as the
+  // "Imputed figures, step by step" page (app.js exposes it as IA_IMPWORK), so the numbers match
+  function agencyWorking(G, P) {
+    var W = window.IA_IMPWORK, X = W && W.index(), y = G.rg.to, n = G.name, yl = G.ylab(y);
+    if (!X) return;
+    var ws = W.working(X, G.code, y);
+    var usd = function (v) { return 'US$' + (v >= 1000 ? d3.format(',.2f')(v / 1000) + 'bn' : v >= 1 ? d3.format(',.2f')(v) + 'm' : d3.format(',.0f')(v * 1000) + 'k'); };
+    var pc = function (v) { return !(v > 0) ? '0%' : v >= 0.01 ? d3.format('.2%')(v) : d3.format('.2~r')(v * 100) + '%'; };
+    var th = 40 + (ws.length + 2) * 5.6; P.need(th < 240 ? th : 40);
+    P.h3('The working for ' + n + ' in ' + yl);
+    if (!ws.length) { P.para('No agency-method figure for ' + n + ' in ' + yl + ': none of the agencies Ireland paid reported spending there, or the parts came to less than €10,000, which the viewer leaves out.'); return; }
+    var rows = [];
+    ws.forEach(function (w) {
+      if (w.spreadPart > 0.5) rows.push({ w: w, routed: false, a: w.spread, d: w.share, p: w.spreadPart });
+      if (w.routed > 0) rows.push({ w: w, routed: true, a: w.routed, d: 1, p: w.routed });
+    });
+    rows.sort(function (a, b) { return b.p - a.p; });
+    var total = d3.sum(ws, function (w) { return w.part; });
+    var t = ws.filter(function (w) { return !w.routed && w.share > 0; })[0];
+    if (t) P.para('Worked example: in ' + yl + ' Ireland paid ' + t.name + ' ' + eur(t.spread) + ' without naming a country. ' + t.name + ' reported spending ' + usd(t.tUsd) + (t.py !== y ? ' in ' + t.py + ' (its latest reported year)' : ' that year') + ', ' + usd(t.cUsd) + ' of it in ' + n + ': ' + pc(t.share) + ' of the total. So ' + pc(t.share) + ' of Ireland\'s ' + eur(t.spread) + ', ' + eur(t.part) + ', is counted as reaching ' + n + ' through ' + t.name + '. Doing the same for every agency gives the table below.');
+    var body = rows.map(function (r) {
+      var w = r.w, flags = [];
+      if (!r.routed && w.py && w.py !== y) flags.push(w.py + ' pattern');
+      if (!r.routed && w.est) flags.push('total estimated');
+      return [w.name + (r.routed ? ': payment naming ' + n : '') + (flags.length ? ' (' + flags.join(', ') + ')' : ''), eur(r.a), r.routed ? '—' : usd(w.cUsd), r.routed ? '—' : usd(w.tUsd), r.routed ? '100%' : pc(r.d), eur(r.p)];
+    });
+    body.push([{ content: 'Total: ' + rows.length + ' part' + (rows.length === 1 ? '' : 's'), colSpan: 5 }, eur(total)]);
+    var last = body.length - 1;
+    P.table(['Agency', 'A. Ireland paid the agency', 'B. Agency spent in ' + n, 'C. Agency spent everywhere', 'D. Share (B ÷ C)', 'Ireland\'s part (A × D)'], body, {
+      styles: { font: 'helvetica', fontSize: 7.6, cellPadding: { top: 1.1, bottom: 1.1, left: 1.4, right: 1.4 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 } },
+      columnStyles: { 0: { cellWidth: 52 }, 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right', fontStyle: 'bold' } },
+      didParseCell: function (c) { if (c.section === 'head' && c.column.index > 0) c.cell.styles.halign = 'right'; if (c.section === 'body' && c.row.index === last) { c.cell.styles.fontStyle = 'bold'; if (c.column.index === 0) c.cell.styles.halign = 'left'; } }
+    });
+    var fig = G.impA.get(y), shown = fig ? Number(fig.eur) : 0, ok = fig && Math.abs(Math.round(total / 1000) * 1000 - shown) <= 1000;
+    var notes = [];
+    notes.push(fig ? (ok ? 'Check: the parts add up to ' + eur(total) + ', which rounds to ' + eur(shown) + ', the agency-method figure for ' + n + ' in ' + yl + ' used in this report and in the viewer.' : 'The parts total ' + eur(total) + '; the viewer shows ' + eur(shown) + '.') : 'The parts total ' + eur(total) + '.');
+    notes.push('Shares are rounded for display; every sum uses the full figures, which is why A × D can differ from the last column by a few euro. Columns B and C are in US dollars as the agencies report them to the OECD.');
+    var pr = rows.filter(function (r) { return !r.routed && r.w.py && r.w.py !== y; })[0];
+    if (pr) notes.push('"' + pr.w.py + ' pattern": that agency had not reported ' + y + ' spending to the OECD, so its spending pattern from ' + pr.w.py + ' is used.');
+    if (rows.some(function (r) { return !r.routed && r.w.est; })) notes.push('"Total estimated": the agency reported country spending but no total for all recipients, so its total is estimated from its usual ratio of country to total spending in other years.');
+    if (G.rg.from !== G.rg.to) notes.push('The working for other years, and every payment line behind column A, is on the viewer\'s "Imputed figures, step by step" page.');
+    P.bullets(notes);
   }
 
   // ---- the button ----
