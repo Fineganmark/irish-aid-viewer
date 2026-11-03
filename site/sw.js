@@ -4,7 +4,7 @@
    again, and are kept across releases, so a new release only downloads the files that changed.
    The page itself (index.html) is still fetched fresh whenever online, and the cache is the offline fallback.
    Bump CACHE for every release (the masthead shows it). */
-const CACHE = 'irish-aid-viewer-v36';
+const CACHE = 'irish-aid-viewer-v37';
 const ASSETS = 'irish-aid-viewer-files'; // versioned files, kept from one release to the next
 // BEGIN FILES (written by build_app.py, do not edit)
 const FILES = [
@@ -23,7 +23,7 @@ const FILES = [
   './report.js?v=635b2d5a'
 ];
 const LATER = [
-  './data/data-grants.js?v=6f4dbe55',
+  './data/data-grants.js?v=d1090e5a',
   './data/grant_text_full.json?v=b4ab2141',
   './vendor/jspdf.umd.min.js?v=5224faf1',
   './vendor/jspdf.plugin.autotable.min.js?v=c4f75b17'
